@@ -35,5 +35,3 @@ __pycache__/
 .DS_Store
 Thumbs.db
 
-# Temp/project build txt
-*.txt

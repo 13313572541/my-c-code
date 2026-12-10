@@ -1,32 +1,54 @@
-#define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
 
-    int removeElement(int a[], int n, int val) {
-        int j = 0;                      // j = 已留下的元素个数
-        for (int i = 0; i < n; i++) {
-            if (a[i] != val) {          // 不是要删的 → 留下
-                a[j] = a[i];
-                j++;
+int main() {
+    int n;
+    if (scanf("%d", &n) != 1) return 0;
+
+    int matrix[105][105];
+    for (int i = 0; i < n; ++i) {
+        for (int j = 0; j < n; ++j) {
+            scanf("%d", &matrix[i][j]);
+        }
+    }
+
+    int first = 1;
+
+    for (int s = 0; s <= 2 * n - 2; ++s) {
+        if (s % 2 == 0) {
+            // 偶数：左下到右上 (i递减)
+            if (s < n) {
+                for (int i = s; i >= 0; --i) {
+                    if (!first) printf(" ");
+                    printf("%d", matrix[i][s - i]);
+                    first = 0;
+                }
             }
-            // 是要删的 → 跳过，什么都不做
+            else {
+                for (int i = n - 1; i >= s - n + 1; --i) {
+                    if (!first) printf(" ");
+                    printf("%d", matrix[i][s - i]);
+                    first = 0;
+                }
+            }
         }
-        return j;                       // j 就是新长度
+        else {
+            // 奇数：右上到左下 (i递增)
+            if (s < n) {
+                for (int i = 0; i <= s; ++i) {
+                    if (!first) printf(" ");
+                    printf("%d", matrix[i][s - i]);
+                    first = 0;
+                }
+            }
+            else {
+                for (int i = s - n + 1; i <= n - 1; ++i) {
+                    if (!first) printf(" ");
+                    printf("%d", matrix[i][s - i]);
+                    first = 0;
+                }
+            }
+        }
     }
-
-    int main() {
-        int a[10];
-        for (int i = 0; i < 10; i++) {
-            scanf("%d", &a[i]);
-        }
-        int val;
-        scanf("%d", &val);
-
-        int newLen = removeElement(a, 10, val);
-
-        for (int i = 0; i < newLen; i++) {
-            printf("%d ", a[i]);
-        }
-        printf("\n%d\n", newLen);
-
-        return 0;
-    }
+    printf("\n");
+    return 0;
+}

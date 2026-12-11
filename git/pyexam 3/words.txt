@@ -1,0 +1,5 @@
+汽车,car
+书,book
+雨伞,umbrella
+学校,school
+苹果,apple

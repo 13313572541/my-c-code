@@ -1,53 +1,31 @@
 #include <stdio.h>
 
 int main() {
-    int N, M, C;
-    if (scanf("%d %d %d", &N, &M, &C) != 3) {
-        return 0;
+    char c[105];
+    int ch;
+	int m = 0;
+    int i = 0;
+    while((ch=getchar()) != EOF && ch != '\n') {
+        c[i++] = ch;
     }
+    c[i] = '\0';
 
-    char grid[25][25];
-    int visited[25][25] = { 0 };
-
-    for (int i = 0; i < N; i++) {
-        scanf("%s", grid[i]);
-    }
-
-    int r = 0;
-    int c = C - 1;
-    int steps = 0;
-
-    visited[r][c] = 1;
-
-    while (1) {
-        char cmd = grid[r][c];
-        if (cmd == 'N') {
-            r--;
-        }
-        else if (cmd == 'S') {
-            r++;
-        }
-        else if (cmd == 'E') {
-            c++;
-        }
-        else if (cmd == 'W') {
-            c--;
-        }
-
-        steps++;
-
-        if (r < 0 || r >= N || c < 0 || c >= M) {
-            printf("out %d\n", steps);
-            break;
-        }
-
-        if (visited[r][c] == 1) {
-            printf("loop %d\n", steps);
-            break;
-        }
-
-        visited[r][c] = 1;
-    }
+	for (int i = 0; c[i] != '\0'; i++) {
+		if (c[i]>='0' && c[i]<='9') {
+			m = m*10 + (c[i] - '0');
+		}
+	}
+	if (m == 0) {
+		printf("0\n");
+		return 0;
+	}
+	for (int i = 2; i*i <= m; i++) {
+		if (m % i == 0 ) {
+			printf("%d", m / i);
+			return 0;
+		}
+	}
+	printf("%d\n", m);
 
     return 0;
 }

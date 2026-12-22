@@ -1,30 +1,53 @@
 #include <stdio.h>
-int m, n;
-
-void rotate(int (*a)[15], int n, int m, int (*b)[15]) {
-	for (int i = 0; i < m; i++) {
-		int k = 0;
-		for (int j = 0; j < n; j++) {
-			b[k++][m - 1 - i] = a[i][j];
-		}
-	}
-}
 
 int main() {
-	scanf("%d %d", &m, &n);
-	int a[15][15], b[15][15];
-	for (int i = 0; i < m; i++) {
-		for (int j = 0; j < n; j++) {
-			scanf("%d", &a[i][j]);
-		}
-	}
+    int N, M, C;
+    if (scanf("%d %d %d", &N, &M, &C) != 3) {
+        return 0;
+    }
 
-	rotate(a, n, m, b);
-	for (int i = 0; i < n; i++) {
-		for (int j = 0; j < m; j++) {
-			printf("%d ", b[i][j]);
-		}
-		printf("\n");
-	}
-	return 0;
+    char grid[25][25];
+    int visited[25][25] = { 0 };
+
+    for (int i = 0; i < N; i++) {
+        scanf("%s", grid[i]);
+    }
+
+    int r = 0;
+    int c = C - 1;
+    int steps = 0;
+
+    visited[r][c] = 1;
+
+    while (1) {
+        char cmd = grid[r][c];
+        if (cmd == 'N') {
+            r--;
+        }
+        else if (cmd == 'S') {
+            r++;
+        }
+        else if (cmd == 'E') {
+            c++;
+        }
+        else if (cmd == 'W') {
+            c--;
+        }
+
+        steps++;
+
+        if (r < 0 || r >= N || c < 0 || c >= M) {
+            printf("out %d\n", steps);
+            break;
+        }
+
+        if (visited[r][c] == 1) {
+            printf("loop %d\n", steps);
+            break;
+        }
+
+        visited[r][c] = 1;
+    }
+
+    return 0;
 }

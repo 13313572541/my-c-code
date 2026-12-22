@@ -1,5 +1,6 @@
 #include <stdio.h>
-void zsort(int a[], int (*p)[10]) {
+extern int m, n;
+void msort(int a[], int (*p)[10]) {
 	for (int i = 0;i < n * m - 1;i++)
 		for (int j = 0;j < n * m - i - 1;j++)
 			if (a[j] < a[j + 1])
@@ -8,19 +9,20 @@ void zsort(int a[], int (*p)[10]) {
 				a[j] = a[j + 1];
 				a[j + 1] = t;
 			}
-	for (int i = 0;i < m;i++) {
+	int k = 0;
+	for (int i = n-1;i >= 0	;i--) {
 		if (i % 2 == 0) {
-			for (int j = 0;j < n;j++)
-				*(*(p + i) + j) = a[i * n + j];
+			for (int j = 0;j <m;j++)
+				*(*(p + j) + i) = a[k++];
 		}
 		if (i % 2 == 1) {
-			for (int j = 0;j < n;j++)
-				*(*(p + i) + j) = a[i * n + n - j - 1];
+			for (int j = m-1;j >= 0;j--)
+				*(*(p + j) + i) = a[k++];
 		}
 	}
 }
 
-void zsort(int a[], int (*)[10]);
+void msort(int a[], int (*)[10]);
 int m, n;
 int main()
 {

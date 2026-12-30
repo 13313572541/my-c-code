@@ -1,31 +1,73 @@
 #include <stdio.h>
 
 int main() {
-    char c[105];
-    int ch;
-	int m = 0;
-    int i = 0;
-    while((ch=getchar()) != EOF && ch != '\n') {
-        c[i++] = ch;
-    }
-    c[i] = '\0';
-
-	for (int i = 0; c[i] != '\0'; i++) {
-		if (c[i]>='0' && c[i]<='9') {
-			m = m*10 + (c[i] - '0');
+	int m, n;
+	int a[25][25];
+	int s[25][25] = {0};
+	scanf("%d %d", &m, &n);
+	for (int i = 0; i < m; i++) {
+		for (int j = 0; j < n; j++) {
+			scanf("%d", &a[i][j]);
 		}
 	}
-	if (m == 0) {
-		printf("0\n");
-		return 0;
+	for (int i = 0; i < m; i++) {
+		int xmax = a[i][0];
+		for (int j = 0; j < n; j++) {
+			if (a[i][j] > xmax) {
+				xmax = a[i][j];
+			}
+		}
+		for (int j = 0; j < n; j++) {
+			if(a[i][j] == xmax) {
+				s[i][j] = 1;
+			}
+		}
+		if (i != 0) {
+			printf(" ");
+		}
+		printf("%d", xmax);
 	}
-	for (int i = 2; i*i <= m; i++) {
-		if (m % i == 0 ) {
-			printf("%d", m / i);
-			return 0;
+	printf("\n");
+	for (int i = 0; i < n; i++) {
+		int ymin = a[0][i];
+		for (int j = 0; j < m; j++) {
+			if (a[j][i] < ymin) {
+				ymin = a[j][i];
+			}
+		}
+		for (int j = 0; j < m; j++) {
+			if (a[j][i] == ymin) {
+				s[j][i] +=1;
+			}
+		}
+		if (i != 0) {
+			printf(" ");
+		}
+		printf("%d", ymin);
+	}
+	printf("\n");
+	int k = 0;
+	for (int i = 0; i < m; i++) {
+		for (int j = 0; j < n; j++) {
+			if (s[i][j] == 2) {
+				k++;
+			}
 		}
 	}
-	printf("%d\n", m);
-
+	int xx = -1;
+	int yy = -1;
+	for (int i = 0; i < m; i++) {
+		for (int j = 0; j < n; j++) {
+			if (s[i][j] == 2) {
+				xx = i;
+				yy = j;
+				break;
+			}
+		}
+		if (xx != -1 && yy != -1) {
+			break;
+		}
+	}
+	printf("%d %d %d\n", k, xx, yy);
     return 0;
 }
